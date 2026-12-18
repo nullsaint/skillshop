@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skillshop | Scalable Digital Advertising & Marketing Partner</title>
+  <!-- Google Fonts: Plus Jakarta Sans for bold headings and Inter for crisp body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       Design Tokens & CSS Reset
+       Inspired by Adcellerant: Deep Navy/Slate primary, crisp white surfaces,
+       and vibrant blue/teal/coral accents.
+       ========================================================================== */
+    :root {
+      --navy-950: #071022;
+      --navy-900: #0b1933;
+      --navy-800: #13284f;
+      --navy-700: #1e3a6d;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+
+      /* Vibrant Accents */
+      --blue-500: #2563eb;
+      --blue-600: #1d4ed8;
+      --teal-400: #14b8a6;
+      --teal-500: #0d9488;
+      --coral-500: #ff5a5f;
+      --coral-600: #e6484d;
+
+      /* Typography & Layout */
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container-max: 1200px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(11, 25, 51, 0.06);
+      --shadow-md: 0 12px 30px rgba(11, 25, 51, 0.1);
+      --shadow-lg: 0 24px 50px rgba(7, 16, 34, 0.18);
+      --transition: all 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--navy-900);
+      background-color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       Reusable Buttons & Badges
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-coral {
+      background-color: var(--coral-500);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(255, 90, 95, 0.3);
+    }
+
+    .btn-coral:hover {
+      background-color: var(--coral-600);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255, 90, 95, 0.38);
+    }
+
+    .btn-primary {
+      background-color: var(--blue-500);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--blue-600);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--white);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-outline-dark {
+      background-color: transparent;
+      color: var(--navy-900);
+      border-color: var(--slate-200);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--blue-500);
+      color: var(--blue-500);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal-500);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-dark {
+      color: var(--teal-400);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background-color: currentColor;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      color: var(--navy-900);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--slate-600);
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       1. Header / Navigation Bar (Pure HTML/CSS Mobile Toggle)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: var(--navy-900);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-500);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Hidden checkbox for CSS-only mobile drawer */
+    #nav-toggle {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .nav-toggle-label span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background-color: var(--navy-900);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ==========================================================================
+       2. Hero Section
+       ========================================================================== */
+    .hero {
+      background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.18), transparent 42%),
+                  radial-gradient(circle at 15% 80%, rgba(37, 99, 235, 0.22), transparent 45%),
+                  linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 88px 0 96px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.35rem, 4.5vw, 3.65rem);
+      font-weight: 800;
+      margin-bottom: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-content h1 span {
+      background: linear-gradient(90deg, #60a5fa, var(--teal-400));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.12rem;
+      color: rgba(226, 232, 240, 0.88);
+      max-width: 540px;
+      margin-bottom: 34px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-trust-note {
+      margin-top: 26px;
+      font-size: 0.85rem;
+      color: rgba(203, 213, 225, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-trust-note::before {
+      content: "✓";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: rgba(20, 184, 166, 0.2);
+      color: var(--teal-400);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    /* CSS-Styled Hero Performance Graphic Card */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.2);
+      color: #5eead4;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #2dd4bf;
+    }
+
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-kpi {
+      background: rgba(7, 16, 34, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .hero-kpi-label {
+      font-size: 0.75rem;
+      color: rgba(203, 213, 225, 0.75);
+      margin-bottom: 4px;
+    }
+
+    .hero-kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .hero-kpi-trend {
+      font-size: 0.74rem;
+      color: #5eead4;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* CSS Bar Chart Mockup */
+    .hero-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 110px;
+      padding: 12px 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-bar {
+      flex: 1;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #3b82f6 0%, rgba(59, 130, 246, 0.2) 100%);
+    }
+
+    .hero-bar.highlight {
+      background: linear-gradient(180deg, var(--teal-400) 0%, rgba(20, 184, 166, 0.25) 100%);
+    }
+
+    .hero-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: rgba(203, 213, 225, 0.65);
+      margin-top: 8px;
+      padding: 0 4px;
+    }
+
+    /* ==========================================================================
+       3. Trusted Metrics / Partner Strip
+       ========================================================================== */
+    .metrics-strip {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 40px 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .metric-item {
+      padding: 8px 16px;
+      border-right: 1px solid var(--slate-200);
+    }
+
+    .metric-item:last-child {
+      border-right: none;
+    }
+
+    .metric-number {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .metric-number span {
+      color: var(--blue-500);
+    }
+
+    .metric-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    /* ==========================================================================
+       4. Solutions / Services Grid
+       ========================================================================== */
+    .solutions-section {
+      padding: 96px 0;
+      background-color: var(--slate-50);
+    }
+
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .solution-card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 34px 28px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .solution-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .solution-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background-color: #eff6ff;
+      color: var(--blue-500);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 22px;
+    }
+
+    .solution-card:nth-child(2n) .solution-icon {
+      background-color: #f0fdfa;
+      color: var(--teal-500);
+    }
+
+    .solution-card:nth-child(3n) .solution-icon {
+      background-color: #fff1f2;
+      color: var(--coral-500);
+    }
+
+    .solution-card h3 {
+      font-size: 1.25rem;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+    }
+
+    .solution-card p {
+      color: var(--slate-600);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .card-link {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--blue-500);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .card-link:hover {
+      gap: 10px;
+      color: var(--coral-500);
+    }
+
+    /* ==========================================================================
+       5. Technology & Platform Highlight ("Ui.Marketing" style)
+       ========================================================================== */
+    .platform-section {
+      padding: 100px 0;
+      background-color: var(--white);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .platform-content h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      color: var(--navy-900);
+      margin-bottom: 18px;
+    }
+
+    .platform-content > p {
+      color: var(--slate-600);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--navy-900);
+      font-size: 0.97rem;
+    }
+
+    .feature-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #ccfbf1;
+      color: var(--teal-500);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* CSS Mockup Dashboard Card */
+    .dashboard-mockup {
+      background-color: var(--navy-900);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--navy-700);
+    }
+
+    .mockup-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #475569;
+    }
+
+    .window-dots span:nth-child(1) { background-color: #ff5f56; }
+    .window-dots span:nth-child(2) { background-color: #ffbd2e; }
+    .window-dots span:nth-child(3) { background-color: #27c93f; }
+
+    .mockup-title {
+      font-size: 0.8rem;
+      color: rgba(226, 232, 240, 0.75);
+      font-weight: 600;
+    }
+
+    .mockup-body {
+      background-color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .mockup-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .m-box {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .m-box small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .m-box strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--navy-900);
+    }
+
+    .mockup-row {
+      margin-bottom: 14px;
+    }
+
+    .mockup-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .row-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background-color: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--blue-500);
+    }
+
+    .progress-fill.teal { background-color: var(--teal-500); }
+    .progress-fill.coral { background-color: var(--coral-500); }
+
+    /* ==========================================================================
+       6. Industries / Who We Serve
+       ========================================================================== */
+    .industries-section {
+      padding: 96px 0;
+      background-color: var(--navy-900);
+      color: var(--white);
+    }
+
+    .industries-section .section-header h2 {
+      color: var(--white);
+    }
+
+    .industries-section .section-header p {
+      color: rgba(226, 232, 240, 0.78);
+    }
+
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .industry-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      transition: var(--transition);
+    }
+
+    .industry-card:hover {
+      background-color: rgba(255, 255, 255, 0.09);
+      border-color: var(--teal-400);
+      transform: translateY(-4px);
+    }
+
+    .industry-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-400);
+      margin-bottom: 12px;
+    }
+
+    .industry-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .industry-card p {
+      color: rgba(226, 232, 240, 0.8);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .industry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: rgba(241, 245, 249, 0.9);
+    }
+
+    .industry-list li::before {
+      content: "→ ";
+      color: var(--coral-500);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       7. Testimonials / Social Proof
+       ========================================================================== */
+    .testimonials-section {
+      padding: 96px 0;
+      background-color: var(--slate-50);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .quote-card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quote-stars {
+      color: #f59e0b;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .quote-text {
+      color: var(--navy-900);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 24px;
+      font-style: normal;
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-800), var(--blue-500));
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--navy-900);
+    }
+
+    .author-info span {
+      font-size: 0.82rem;
+      color: var(--slate-500);
+    }
+
+    /* ==========================================================================
+       8. Call to Action Banner
+       ========================================================================== */
+    .cta-section {
+      padding: 80px 0;
+      background-color: var(--white);
+    }
+
+    .cta-banner {
+      background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-800) 55%, #123c69 100%);
+      border-radius: var(--radius-lg);
+      padding: 64px 48px;
+      text-align: center;
+      color: var(--white);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      margin-bottom: 16px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-banner p {
+      color: rgba(226, 232, 240, 0.86);
+      font-size: 1.08rem;
+      max-width: 580px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       9. Footer
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--navy-950);
+      color: rgba(203, 213, 225, 0.85);
+      padding: 72px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand .brand-logo {
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      max-width: 300px;
+      color: rgba(148, 163, 184, 0.9);
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .footer-col a {
+      font-size: 0.9rem;
+      color: rgba(148, 163, 184, 0.92);
+      transition: var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--teal-400);
+    }
+
+    .footer-contact p {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: rgba(148, 163, 184, 0.92);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 26px;
+      font-size: 0.85rem;
+      color: rgba(148, 163, 184, 0.78);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-legal a:hover {
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       Responsive Media Queries
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .solutions-grid,
+      .industries-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metric-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle-label {
+        display: flex;
+      }
+
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      /* Mobile CSS-only dropdown when checkbox is checked */
+      #nav-toggle:checked ~ .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        background-color: var(--white);
+        padding: 24px;
+        gap: 18px;
+        border-bottom: 1px solid var(--slate-200);
+        box-shadow: var(--shadow-md);
+      }
+
+      .hero {
+        padding: 64px 0 72px;
+      }
+
+      .solutions-grid,
+      .industries-grid,
+      .testimonials-grid,
+      .metrics-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-item {
+        border-right: none;
+        border-bottom: 1px solid var(--slate-200);
+        padding: 16px 0;
+      }
+
+      .metric-item:last-child {
+        border-bottom: none;
+      }
+
+      .mockup-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-banner {
+        padding: 44px 24px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. Header / Navigation Bar
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#top" class="brand-logo" aria-label="Skillshop Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="14" fill="#0b1933"/>
+            <!-- First S (Electric Blue to Teal) -->
+            <path d="M31 16H21C16.5817 16 13 19.5817 13 24C13 28.4183 16.5817 32 21 32H25C29.4183 32 33 35.5817 33 40C33 44.4183 29.4183 48 25 48H15" stroke="url(#ss-grad-1)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Second S Interlocking (Teal to Coral) -->
+            <path d="M49 16H39C34.5817 16 31 19.5817 31 24C31 28.4183 34.5817 32 39 32H43C47.4183 32 51 35.5817 51 40C51 44.4183 47.4183 48 43 48H33" stroke="url(#ss-grad-2)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Subtle accent dot -->
+            <circle cx="49" cy="16" r="2.5" fill="#ff5a5f"/>
+            <defs>
+              <linearGradient id="ss-grad-1" x1="13" y1="16" x2="33" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3b82f6"/>
+                <stop offset="1" stop-color="#14b8a6"/>
+              </linearGradient>
+              <linearGradient id="ss-grad-2" x1="31" y1="16" x2="51" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#14b8a6"/>
+                <stop offset="1" stop-color="#ff5a5f"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        Skillshop
+      </a>
+
+      <input type="checkbox" id="nav-toggle" aria-label="Toggle Navigation Menu">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#solutions">Solutions</a>
+        <a href="#technology">Technology</a>
+        <a href="#industries">Case Studies</a>
+        <a href="#testimonials">About</a>
+        <a href="#contact">Resources</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-coral">Request a Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         2. Hero Section
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow eyebrow-dark">Digital Advertising Partner</span>
+          <h1>Empowering Agencies & Local Brands with <span>Scalable Ads</span></h1>
+          <p>
+            Skillshop combines enterprise-grade digital media execution, proprietary campaign technology, and dedicated strategy teams to help you launch, optimize, and scale high-performing campaigns.
+          </p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-coral">Get Started Today</a>
+            <a href="#solutions" class="btn btn-outline-light">Explore Solutions</a>
+          </div>
+          <div class="hero-trust-note">
+            White-label fulfillment, full transparency, and real-time reporting included.
+          </div>
+        </div>
+
+        <!-- CSS-styled Performance Card Visual -->
+        <div class="hero-visual" aria-label="Sample campaign performance card">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="hero-card-title">Live Campaign Overview</span>
+              <span class="status-pill"><span class="status-dot"></span> Active</span>
+            </div>
+
+            <div class="hero-kpi-grid">
+              <div class="hero-kpi">
+                <div class="hero-kpi-label">Blended ROAS</div>
+                <div class="hero-kpi-val">4.8x</div>
+                <div class="hero-kpi-trend">↑ 28% vs last month</div>
+              </div>
+              <div class="hero-kpi">
+                <div class="hero-kpi-label">Total Conversions</div>
+                <div class="hero-kpi-val">14,290</div>
+                <div class="hero-kpi-trend">↑ 19% YoY growth</div>
+              </div>
+            </div>
+
+            <div class="hero-bars">
+              <div class="hero-bar" style="height: 42%;"></div>
+              <div class="hero-bar" style="height: 58%;"></div>
+              <div class="hero-bar" style="height: 51%;"></div>
+              <div class="hero-bar" style="height: 74%;"></div>
+              <div class="hero-bar" style="height: 68%;"></div>
+              <div class="hero-bar highlight" style="height: 95%;"></div>
+            </div>
+            <div class="hero-bar-labels">
+              <span>May</span>
+              <span>Jun</span>
+              <span>Jul</span>
+              <span>Aug</span>
+              <span>Sep</span>
+              <span>Oct</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. Trusted Metrics / Partner Strip
+         ====================================================================== -->
+    <section class="metrics-strip" aria-label="Key Company Metrics">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <div class="metric-number">500<span>+</span></div>
+          <div class="metric-label">Partner Agencies</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">98<span>%</span></div>
+          <div class="metric-label">Client Retention Rate</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">$50M<span>+</span></div>
+          <div class="metric-label">Ad Spend Managed</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">24<span>/7</span></div>
+          <div class="metric-label">Live Reporting Access</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. Solutions / Services Grid
+         ====================================================================== -->
+    <section id="solutions" class="solutions-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Full-Funnel Capabilities</span>
+          <h2>Digital Marketing Solutions Built to Scale</h2>
+          <p>
+            From local lead generation to multi-market brand awareness, deliver every channel under one roof with proven specialists behind every campaign.
+          </p>
+        </div>
+
+        <div class="solutions-grid">
+          <article class="solution-card">
+            <div class="solution-icon" aria-hidden="true">🎯</div>
+            <h3>Programmatic Display</h3>
+            <p>Reach high-intent audiences across premium inventory using geofencing, behavioral targeting, retargeting, and real-time bidding optimization.</p>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </article>
+
+          <article class="solution-card">
+            <div class="solution-icon" aria-hidden="true">🔎</div>
+            <h3>Search Engine Marketing</h3>
+            <p>Capture ready-to-buy customers on Google and Bing with tightly structured PPC campaigns, negative keyword hygiene, and conversion tracking.</p>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </article>
+
+          <article class="solution-card">
+            <div class="solution-icon" aria-hidden="true">📱</div>
+            <h3>Paid Social & Video</h3>
+            <p>Drive engagement across Meta, TikTok, LinkedIn, YouTube, and Connected TV (CTV) with thumb-stopping formats and precise lookalike audiences.</p>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </article>
+
+          <article class="solution-card">
+            <div class="solution-icon" aria-hidden="true">📍</div>
+            <h3>Local SEO</h3>
+            <p>Dominate local search packs and organic rankings through technical audits, Google Business Profile optimization, citations, and local content.</p>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </article>
+
+          <article class="solution-card">
+            <div class="solution-icon" aria-hidden="true">📊</div>
+            <h3>Analytics & Attribution</h3>
+            <p>Turn messy tracking into clean, trustworthy insights with GA4, Google Tag Manager, server-side events, and multi-touch attribution modeling.</p>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </article>
+
+          <article class="solution-card">
+            <div class="solution-icon" aria-hidden="true">✨</div>
+            <h3>Creative Studio</h3>
+            <p>Launch faster with high-converting HTML5 display banners, social ad variations, landing pages, and video assets tailored to every funnel stage.</p>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. Technology & Platform Highlight ("Ui.Marketing" style)
+         ====================================================================== -->
+    <section id="technology" class="platform-section">
+      <div class="container split-grid">
+        <div class="platform-content">
+          <span class="eyebrow">Proprietary Technology</span>
+          <h2>One Unified Platform for Every Campaign</h2>
+          <p>
+            Stop juggling disconnected spreadsheets and logins. The Skillshop Hub brings proposals, campaign pacing, creative approvals, and live performance dashboards into a single white-label workspace.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <span class="feature-check">✓</span>
+              <span><strong>Automated Proposal Builder:</strong> Generate data-backed media plans and forecasts in minutes.</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span><strong>Real-Time Reporting:</strong> Give clients 24/7 visibility into impressions, clicks, calls, and ROI.</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span><strong>Smart Pacing Alerts:</strong> Catch budget shifts and performance anomalies before they impact results.</span>
+            </li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">See the Platform in Action</a>
+        </div>
+
+        <!-- Clean CSS Mockup Dashboard Card -->
+        <div class="dashboard-mockup" aria-label="Skillshop Unified Dashboard Preview">
+          <div class="mockup-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mockup-title">hub.skillshop.agency — Unified Reporting</span>
+            <span style="width: 34px;"></span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-metrics">
+              <div class="m-box">
+                <small>Ad Impressions</small>
+                <strong>2.4M</strong>
+              </div>
+              <div class="m-box">
+                <small>Qualified Leads</small>
+                <strong>1,842</strong>
+              </div>
+              <div class="m-box">
+                <small>Avg. CPA</small>
+                <strong>$18.40</strong>
+              </div>
+            </div>
+
+            <div class="mockup-row">
+              <div class="row-meta">
+                <span>Search Engine Marketing (PPC)</span>
+                <span>92% Goal</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <div class="mockup-row">
+              <div class="row-meta">
+                <span>Programmatic Display & CTV</span>
+                <span>84% Goal</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 84%;"></div>
+              </div>
+            </div>
+
+            <div class="mockup-row">
+              <div class="row-meta">
+                <span>Paid Social Retargeting</span>
+                <span>76% Goal</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill coral" style="width: 76%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. Industries / Who We Serve
+         ====================================================================== -->
+    <section id="industries" class="industries-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-dark">Who We Serve</span>
+          <h2>Tailored Partnerships for Growth-Focused Teams</h2>
+          <p>
+            Whether you are expanding a multi-location brand or scaling a portfolio of client accounts, Skillshop plugs seamlessly into your workflow.
+          </p>
+        </div>
+
+        <div class="industries-grid">
+          <article class="industry-card">
+            <span class="industry-tag">Direct Growth</span>
+            <h3>Local Businesses</h3>
+            <p>Attract more foot traffic, phone calls, and qualified bookings without hiring an expensive in-house media buying team.</p>
+            <ul class="industry-list">
+              <li>Healthcare & Wellness Practices</li>
+              <li>Home Services & Contractors</li>
+              <li>Automotive & Retail Groups</li>
+            </ul>
+          </article>
+
+          <article class="industry-card">
+            <span class="industry-tag">Revenue Expansion</span>
+            <h3>Media Companies</h3>
+            <p>Pair your existing broadcast, print, or publishing footprint with high-margin digital advertising products your advertisers already want.</p>
+            <ul class="industry-list">
+              <li>Sales Enablement & Training</li>
+              <li>Turnkey Proposal Support</li>
+              <li>Co-Branded Client Dashboards</li>
+            </ul>
+          </article>
+
+          <article class="industry-card">
+            <span class="industry-tag">White-Label Scale</span>
+            <h3>Marketing Agencies</h3>
+            <p>Expand your service menu overnight with dedicated fulfillment specialists who operate as a seamless extension of your brand.</p>
+            <ul class="industry-list">
+              <li>Dedicated Account Strategists</li>
+              <li>No Headcount Overhead</li>
+              <li>Predictable Fulfillment Margins</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. Testimonials / Social Proof
+         ====================================================================== -->
+    <section id="testimonials" class="testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Client Success</span>
+          <h2>Trusted by Partners Who Value Results</h2>
+          <p>
+            See how agencies and businesses rely on Skillshop to streamline execution and deliver measurable ROI.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="quote-card">
+            <div>
+              <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote-text">
+                “Partnering with Skillshop let us add programmatic, CTV, and paid search to our offerings in less than two weeks. Our client retention has never been higher.”
+              </p>
+            </div>
+            <div class="quote-author">
+              <div class="author-avatar">MR</div>
+              <div class="author-info">
+                <strong>Maya Rahman</strong>
+                <span>Managing Director, Northstar Creative</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <div>
+              <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote-text">
+                “Their reporting dashboard finally gave our sales team clear numbers to walk into renewal meetings with. Every campaign feels organized and accountable.”
+              </p>
+            </div>
+            <div class="quote-author">
+              <div class="author-avatar">DJ</div>
+              <div class="author-info">
+                <strong>David Jenkins</strong>
+                <span>VP of Digital Revenue, Metro Media Group</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <div>
+              <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote-text">
+                “Before Skillshop, our Google Ads tracking was completely tangled. They rebuilt our attribution from the ground up and cut our cost per lead by 37%.”
+              </p>
+            </div>
+            <div class="quote-author">
+              <div class="author-avatar">SC</div>
+              <div class="author-info">
+                <strong>Sarah Chen</strong>
+                <span>Founder, Clearview Wellness Group</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. Call to Action Banner
+         ====================================================================== -->
+    <section id="contact" class="cta-section">
+      <div class="container">
+        <div class="cta-banner">
+          <span class="eyebrow eyebrow-dark">Ready to Scale?</span>
+          <h2>Let’s Build Your Next High-Performing Campaign</h2>
+          <p>
+            Book a free strategy walkthrough with our team to audit your current setup and explore how Skillshop can accelerate your growth.
+          </p>
+          <div class="cta-actions">
+            <a href="mailto:hello@skillshop.agency" class="btn btn-coral">Request a Demo</a>
+            <a href="#solutions" class="btn btn-outline-light">View All Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       9. Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="14" fill="#13284f"/>
+                <!-- First S (Electric Blue to Teal) -->
+                <path d="M31 16H21C16.5817 16 13 19.5817 13 24C13 28.4183 16.5817 32 21 32H25C29.4183 32 33 35.5817 33 40C33 44.4183 29.4183 48 25 48H15" stroke="url(#ss-grad-footer-1)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Second S Interlocking (Teal to Coral) -->
+                <path d="M49 16H39C34.5817 16 31 19.5817 31 24C31 28.4183 34.5817 32 39 32H43C47.4183 32 51 35.5817 51 40C51 44.4183 47.4183 48 43 48H33" stroke="url(#ss-grad-footer-2)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Subtle accent dot -->
+                <circle cx="49" cy="16" r="2.5" fill="#ff5a5f"/>
+                <defs>
+                  <linearGradient id="ss-grad-footer-1" x1="13" y1="16" x2="33" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#3b82f6"/>
+                    <stop offset="1" stop-color="#14b8a6"/>
+                  </linearGradient>
+                  <linearGradient id="ss-grad-footer-2" x1="31" y1="16" x2="51" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#14b8a6"/>
+                    <stop offset="1" stop-color="#ff5a5f"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            Skillshop
+          </a>
+          <p>
+            Your full-service digital advertising partner delivering scalable media execution, clean analytics, and unified reporting for agencies and growing brands.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="#solutions">Programmatic Display</a></li>
+            <li><a href="#solutions">Search Engine Marketing</a></li>
+            <li><a href="#solutions">Paid Social & Video</a></li>
+            <li><a href="#solutions">Local SEO</a></li>
+            <li><a href="#solutions">Analytics & Attribution</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#technology">Platform & Technology</a></li>
+            <li><a href="#industries">Who We Serve</a></li>
+            <li><a href="#testimonials">Client Stories</a></li>
+            <li><a href="#contact">Partner Program</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <p>hello@skillshop.agency</p>
+          <p>+1 (800) 555-0194</p>
+          <p>1200 Market Street, Suite 400<br>Denver, CO 80202</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Skillshop. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#top">Privacy Policy</a>
+          <a href="#top">Terms of Service</a>
+          <a href="#top">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
